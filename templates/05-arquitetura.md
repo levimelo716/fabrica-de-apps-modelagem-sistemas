@@ -1,21 +1,27 @@
-# 05 | Arquitetura proposta
+# 05 | FilaFácil - Arquitetura proposta
 
-Modele a arquitetura do sistema futuro. Não confunda com a implementação temporária do Canva Code, que será uma simulação de interface.
+Representação didática da arquitetura em camadas do sistema FilaFácil.
 
 ```mermaid
 flowchart TD
-    U[Usuário] --> F[Front-end / tecnologia]
-    F <-->|HTTPS / JSON| A[Back-end / API / tecnologia]
-    A <-->|Consultas| B[(Banco de dados / tecnologia)]
+    A["Paciente / Recepcionista"]
+    B["Front-end<br/>HTML, CSS e JavaScript"]
+    C["Back-end<br/>Python, Flask e API REST"]
+    D[("Banco de dados<br/>PostgreSQL")]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
-| Camada | Tecnologia proposta | Justificativa | RNF ou RF relacionados |
-|---|---|---|---|
-| Front-end | [preencher] | [preencher] | [ID] |
-| Back-end e servidor | [preencher] | [preencher] | [ID] |
-| Banco de dados | [preencher] | [preencher] | [ID] |
+| **Camada** | **Tecnologia** | **Justificativa** | **IDs** |
+| ---------- | ------------------------------------- | ------------------------------------------------------------- | ---------------------------- |
+| Front-end | HTML, CSS, JavaScript | Interface acessível pelo navegador em diferentes tamanhos | RF01–RF04, RNF01 |
+| Back-end | Python, Flask, Gunicorn e proxy HTTPS | Gerenciar agendamentos, pacientes, fila de atendimento e regras de negócio | RF01–RF04, RN01, RN02, RNF02 |
+| Banco | PostgreSQL | Estrutura relacional para armazenar usuários, pacientes, consultas e atendimentos | RF02–RF04 |
 
-- **Segurança futura:** [autenticação, autorização, HTTPS etc.]
-- **Limites do protótipo:** [dados fictícios, sessão simulada, sem integração real]
+Em produção: autenticação, controle de acesso no servidor, validação dos dados, proteção da comunicação por HTTPS (TLS) e persistência segura.
+
+Na aula: o Canva gera uma simulação de front-end com dados fictícios e estado em memória. Nenhuma dessas tecnologias de servidor será instalada.
 
 Próximo: [06 - Fluxo de telas](06-fluxo-de-telas.md).
