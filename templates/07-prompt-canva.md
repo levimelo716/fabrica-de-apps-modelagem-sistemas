@@ -1,33 +1,63 @@
-# 07 | Prompt para o Canva Code
+# 07 | FilaFácil - Prompt pronto para o Canva Code
 
-Consolide as informações dos arquivos 01 a 06. Substitua todos os campos entre colchetes, confira os IDs e copie somente o conteúdo do bloco abaixo para o Canva Code. Não envie URLs de repositórios esperando que o Canva leia automaticamente todos os arquivos.
-
-```text
-Crie um protótipo web interativo e responsivo, em português do Brasil, chamado [NOME]. Ele será usado em uma atividade educacional de Modelagem de Sistemas, com dados fictícios e sem integração externa.
-
-CONTEXTO: [problema, objetivo e público].
-ATORES: [perfil 1, perfil 2 e responsabilidades].
-REQUISITOS FUNCIONAIS:
-RF01: [descrição e critério de aceitação].
-RF02: [descrição e critério de aceitação].
-RF03: [descrição e critério de aceitação].
-RF04: [descrição e critério de aceitação].
-REQUISITOS NÃO FUNCIONAIS: RNF01 [descrição]; RNF02 [descrição]. Simule o que puder na interface e não alegue garantias de produção.
-REGRAS DE NEGÓCIO: RN01 [regra]; RN02 [regra].
-MODELO: UC01 [caso]; UC02 [caso]; UC03 [caso]; UC04 [caso]. Entidades e atributos: [classes e atributos]. Relacionamentos: [multiplicidades].
-ARQUITETURA FUTURA: [front-end, API, banco]. Não implemente back-end, autenticação ou serviços reais; esta arquitetura é uma proposta de documentação.
-TELAS: T01 [entrada]; T02 [painel]; T03 [formulário]; T04 [detalhes]; T05 [gestão, se aplicável].
-NAVEGAÇÃO: [fluxo de cada perfil, botões, retornos e erros].
-DADOS DE TESTE: [exemplos fictícios coerentes].
-INTERAÇÕES: simule as ações com estado em memória durante a prévia; permita navegar, preencher e validar formulários, consultar e atualizar registros conforme o perfil. Não exija login real nem envie dados pela rede. Diferencie os perfis na interface. Não invente funcionalidades fora do escopo.
-VISUAL: interface simples, com contraste, textos legíveis, feedback de erros, rótulos claros e navegação adaptada ao celular. Use [cores e estilo].
-ENTREGA: gere a experiência navegável, não apenas uma imagem ou uma descrição. Priorize o funcionamento dos fluxos e regras em até cinco telas lógicas.
-```
-
-## Prompt de correção (somente se necessário)
+Copie o bloco de texto abaixo e cole no Canva IA, na opção Canva Code. É o prompt para a demonstração do professor, não um resultado já gerado.
 
 ```text
-Mantenha o aplicativo e seus fluxos existentes. Identifiquei esta inconsistência: [descreva o erro observado]. O comportamento esperado conforme [ID do requisito/regra] é [resultado]. Corrija apenas esse ponto, preserve as demais funções e permita testar novamente.
+Crie um protótipo web interativo responsivo chamado FilaFácil, em português do Brasil. Ele simula um sistema de agendamento de consultas e gerenciamento de filas para uma clínica médica. Gere um aplicativo navegável com cinco telas lógicas, não apenas uma imagem, sem servidor real, sem login real, sem integração externa e somente com dados fictícios.
+
+O cliente fictício é a Clínica Vida Bem. O problema é que a clínica enfrenta dificuldades para organizar os agendamentos e controlar as filas de atendimento. O objetivo é facilitar o agendamento de consultas, organizar a fila e permitir que os funcionários gerenciem os horários dos pacientes.
+
+Atores: Paciente (realiza agendamentos, consulta horários disponíveis e acompanha seus atendimentos) e Administrador/Recepcionista (cadastra pacientes, gerencia consultas e organiza a fila).
+
+RF01: escolher perfil de demonstração e abrir o painel correto.
+RF02: administrador/recepcionista cadastra pacientes com nome, telefone e informações obrigatórias.
+RF03: paciente consulta horários disponíveis, realiza agendamentos, cancela e consulta suas próprias consultas.
+RF04: administrador/recepcionista visualiza a fila de atendimento e atualiza a situação dos atendimentos.
+
+RN01: apenas administrador/recepcionista pode gerenciar a fila. Paciente só pode consultar seus próprios agendamentos.
+RN02: os dados obrigatórios do paciente devem ser preenchidos para cadastro. Todo agendamento deve possuir paciente, data e horário válidos. Impedir envio inválido com mensagem de erro.
+RNF01: layout adaptado a celular com largura de 360 px, sem rolagem horizontal.
+RNF02: HTTPS é requisito da arquitetura futura, não uma garantia deste protótipo.
+
+Casos de uso: UC01 Acessar por perfil, UC02 Cadastrar paciente, UC03 Agendar e consultar consultas, UC04 Gerenciar fila de atendimento.
+
+Modelo: Usuario (id, nome, perfil), Paciente (id, nome, telefone), Consulta (id, paciente, data, horario, status), FilaAtendimento (id, consulta, status). Um paciente pode ter várias consultas; cada consulta pertence a um único paciente e pode integrar a fila de atendimento.
+
+Arquitetura futura: front-end HTML/CSS/JS, API Flask e PostgreSQL; NÃO implementar esses serviços reais agora.
+
+Telas:
+
+T01 - Acesso demonstrativo: dois botões, Entrar como paciente e Entrar como administrador/recepcionista. Não peça credenciais.
+
+T02 - Painel do paciente: listar somente os agendamentos do paciente de demonstração, botão Nova consulta, acesso aos detalhes e botão Trocar perfil.
+
+T03 - Cadastro de paciente: formulário com nome e telefone, botões Cadastrar e Cancelar. Validar campos obrigatórios. Se válido, cadastrar paciente e confirmar. Se inválido, manter formulário e mostrar erro.
+
+T04 - Agendamento e detalhes: consultar horários disponíveis, selecionar data e horário, confirmar consulta e visualizar paciente, data, horário e situação. Permitir cancelamento de consulta pelo paciente. Não disponibilizar edição da fila nesta tela.
+
+T05 - Painel administrativo: listar pacientes cadastrados e consultas, visualizar a fila de atendimento, atualizar a situação de cada atendimento para Aguardando, Em atendimento ou Concluído, consultar detalhes e trocar perfil.
+
+Dados iniciais: paciente de demonstração ID 1, Alex Demo. Outro paciente ID 2, Sam Demo. Administrador/Recepcionista ID 3, Taylor Demo.
+
+Consulta CF-001 de Alex Demo, data 30/11/2026, horário 09:00, situação Aguardando.
+Consulta CF-002 de Sam Demo, data 30/11/2026, horário 09:30, situação Em atendimento.
+
+Alex não pode visualizar os agendamentos de Sam. Não permitir dois agendamentos para o mesmo horário. Gere identificadores únicos para novas consultas.
+
+Mantenha o mesmo estado dos pacientes, consultas e fila em memória durante toda a prévia, inclusive quando trocar perfil. Ao cadastrar novo paciente, inclua-o na lista administrativa. Ao agendar consulta, inclua-a no painel do paciente e na fila administrativa. Ao administrador salvar uma alteração de situação, reflita nas consultas seguintes.
+
+Não simule envio real de dados pela rede. Mostre que se trata de demonstração, sem prometer persistência após recarregar. Todos os botões essenciais devem funcionar.
+
+Visual: azul-marinho, branco e cinza-claro, textos legíveis, bom contraste, ícones discretos, rótulos em formulários, indicadores de situação com texto e mensagens claras de sucesso e erro. Priorize os requisitos e a navegação em vez de elementos decorativos.
+
+Não adicione pagamentos, videochamadas, integração com planos de saúde, prontuários médicos ou funções fora do escopo.
 ```
 
+## Refinamento (utilizar somente se houver inconsistência)
+
+```text
+Mantenha o FilaFácil como está. Corrija a regra RN01: o paciente Alex Demo deve visualizar somente seus próprios agendamentos e não pode alterar a fila de atendimento. O administrador/recepcionista deve visualizar todos os pacientes e poder atualizar a situação dos atendimentos. Preserve os registros em memória ao alternar entre os perfis. Não altere os outros fluxos nem adicione telas.
+```
+
+Se o defeito for outro, substitua o texto pelo erro observado. Após a correção, repita os testes relacionados e os fluxos principais.
 Próximo: [08 - Rastreabilidade](08-rastreabilidade.md).
