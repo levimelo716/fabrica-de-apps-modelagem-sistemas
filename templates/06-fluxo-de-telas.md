@@ -1,30 +1,31 @@
-# 06 | Fluxo de telas
+# 06 | FilaFácil - Telas e navegação
 
-Defina quatro ou cinco telas lógicas e ajuste as setas conforme a navegação real pretendida. Não basta criar telas isoladas.
-
-| ID | Tela | Ator | Campos / ações | RF |
-|---|---|---|---|---|
-| T01 | [entrada] | [ator] | [ações] | RF01 |
-| T02 | [painel] | [ator] | [ações] | RF03 |
-| T03 | [formulário] | [ator] | [ações] | RF02 |
-| T04 | [detalhes] | [ator] | [ações] | RF03 |
-| T05 | [painel do segundo perfil] | [ator] | [ações] | RF04 |
+| **ID** | **Tela** | **Ator** | **Ações** | **RF** |
+| ------ | ---------------------- | ----------- | ------------------------------------------------------------------------------- | ---------- |
+| T01 | Acesso de demonstração | Ambos | Escolher Paciente ou Administrador/Recepcionista | RF01 |
+| T02 | Painel do paciente | Paciente | Consultar agendamentos, realizar nova consulta, cancelar agendamento e consultar detalhes | RF03 |
+| T03 | Cadastro de paciente | Administrador/Recepcionista | Informar dados do paciente, cadastrar ou cancelar | RF02 |
+| T04 | Agendamento de consulta | Paciente | Consultar horários disponíveis, selecionar data e horário, confirmar ou cancelar | RF03 |
+| T05 | Painel de atendimento | Administrador/Recepcionista | Visualizar pacientes na fila, atualizar situação dos atendimentos, consultar detalhes e trocar perfil | RF04 |
 
 ```mermaid
 flowchart TD
-    T01[Entrada] -->|Perfil 1| T02[Painel]
-    T01 -->|Perfil 2| T05[Painel de gestão]
-    T02 --> T03[Formulário]
-    T03 -->|Envio válido| T04[Detalhes]
-    T03 -->|Dados inválidos| T03
-    T02 --> T04
-    T04 --> T02
-    T05 --> T01
-    T02 --> T01
+    A["T01 - Acesso de demonstração"]
+    B["T02 - Painel do paciente"]
+    C["T03 - Cadastro de paciente"]
+    D["T04 - Agendamento de consulta"]
+    E["T05 - Painel de atendimento"]
+
+    A --> B
+    A --> C
+    B --> D
+    C --> E
+    D --> E
+    E --> B
 ```
 
-- **Fluxo principal:** [sequência de IDs e ações]
-- **Fluxo alternativo:** [situação de erro e retorno]
-- **Controle de perfis:** [o que cada ator pode ou não fazer]
+**Fluxo principal:** paciente acessa o sistema, consulta os horários disponíveis e realiza um agendamento. Em seguida, o administrador/recepcionista acessa o painel de atendimento, visualiza o paciente na fila e atualiza a situação do atendimento. O paciente pode retornar ao seu painel para consultar as informações atualizadas.
+
+O estado permanece durante a sessão; recarregar pode reiniciar os dados. A atualização dos atendimentos é realizada pelo painel administrativo.
 
 Próximo: [07 - Prompt](07-prompt-canva.md).
