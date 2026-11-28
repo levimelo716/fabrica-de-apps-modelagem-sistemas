@@ -1,38 +1,42 @@
-# 03 | Modelagem funcional - Casos de uso
+# 03 | FilaFácil - Casos de uso
 
-Mermaid não possui uma notação UML nativa de casos de uso; o flowchart abaixo representa atores, associações e limite do sistema em formato didático. Edite os rótulos e associações conforme os RF. Não confunda associação ator/caso de uso com sequência de telas.
+Representação didática de casos de uso UML por Mermaid (atores, associações e limite do sistema).
 
 ```mermaid
 flowchart LR
-    A[Ator 1]
-    B[Ator 2]
-    subgraph S[Nome do sistema]
-        UC01([UC01 - Ação 1])
-        UC02([UC02 - Ação 2])
-        UC03([UC03 - Ação 3])
-        UC04([UC04 - Ação 4])
+    P[Paciente]
+    A[Administrador / Recepcionista]
+
+    subgraph Sistema["FilaFácil"]
+        UC01((Acessar sistema))
+        UC02((Cadastrar paciente))
+        UC03((Agendar e consultar consultas))
+        UC04((Gerenciar fila de atendimento))
     end
-    A --- UC01
-    B --- UC01
-    A --- UC02
-    A --- UC03
-    B --- UC03
-    B --- UC04
+
+    P --> UC01
+    A --> UC01
+    A --> UC02
+    P --> UC03
+    A --> UC03
+    A --> UC04
 ```
 
-| Caso de uso | Ator(es) | RF | Resultado |
-|---|---|---|---|
-| UC01 | [preencher] | RF01 | [preencher] |
-| UC02 | [preencher] | RF02 | [preencher] |
-| UC03 | [preencher] | RF03 | [preencher] |
-| UC04 | [preencher] | RF04 | [preencher] |
+| **Caso** | **Atores** | **RF** | **Resultado** |
+| -------- | -------------------- | ------ | -------------------------------- |
+| UC01 | Paciente, Administrador/Recepcionista | RF01 | Painel correto para o perfil |
+| UC02 | Administrador/Recepcionista | RF02 | Paciente cadastrado com sucesso |
+| UC03 | Paciente | RF03 | Consulta agendada, cancelada ou consultada |
+| UC04 | Administrador/Recepcionista | RF04 | Fila de atendimento atualizada |
 
-## Detalhamento do caso principal
+## UC03 - Agendar consulta
 
-- **Caso de uso:** UC[XX]
-- **Pré-condição:** [preencher]
-- **Fluxo principal:** 1. [ação] 2. [ação] 3. [resultado]
-- **Fluxo alternativo:** [erro ou regra não atendida e comportamento esperado]
-- **Pós-condição:** [preencher]
+**Pré-condição:** perfil de paciente selecionado e paciente cadastrado no sistema.
+
+**Fluxo principal:** acessar a área de agendamentos, consultar horários disponíveis, selecionar data e horário, confirmar agendamento e exibir os detalhes da consulta.
+
+**Fluxo alternativo:** data ou horário indisponível ou informação obrigatória ausente; apresentar mensagem de erro sem concluir o agendamento (RN02).
+
+**Pós-condição:** consulta registrada na lista de agendamentos do paciente e disponível para gerenciamento pela recepção durante a sessão.
 
 Próximo: [04 - Classes](04-classes.md).
